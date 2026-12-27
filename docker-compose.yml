@@ -4,7 +4,7 @@ services:
     container_name: dns-proxy
     restart: unless-stopped
     ports:
-      - "5354:5353/udp"
+      - "53:5353/udp"
     environment:
       DNS_BIND: "0.0.0.0:5353"
       DNS_UPSTREAM: "${DNS_UPSTREAM:-1.1.1.1:53}"
