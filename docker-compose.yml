@@ -1,0 +1,13 @@
+services:
+  dns-proxy:
+    build: .
+    container_name: dns-proxy
+    restart: unless-stopped
+    ports:
+      - "5354:5353/udp"
+    environment:
+      DNS_BIND: "0.0.0.0:5353"
+      DNS_UPSTREAM: "${DNS_UPSTREAM:-1.1.1.1:53}"
+      BLACKLIST_PATH: "/etc/dns-proxy/blacklist.txt"
+    volumes:
+      - ./lists/blacklist.txt:/etc/dns-proxy/blacklist.txt:ro
